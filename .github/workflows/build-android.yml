@@ -1,5 +1,6 @@
 
 name: Build Android APK
+# Rebuild after correcting MAUI bootstrap
 
 on:
   workflow_dispatch:
