@@ -76,7 +76,13 @@ class MainActivity : Activity() {
             gravity = Gravity.CENTER
             setPadding(dp(8), dp(12), dp(8), dp(12))
         }
-        content.addView(resultText, centeredParams())
+        content.addView(resultText, centeredParams(bottom = 24))
+        content.addView(TextView(this).apply {
+            text = "produce by aliakbar ahmadi"
+            textSize = 12f
+            setTextColor(android.graphics.Color.rgb(120, 130, 145))
+            gravity = Gravity.CENTER
+        }, centeredParams())
         page.addView(content)
         return page
     }
