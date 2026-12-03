@@ -9,7 +9,7 @@ public partial class MainPage : ContentPage
         InitializeComponent();
     }
 
-    private async void OnCalculateClicked(object sender, EventArgs e)
+    private void OnCalculateClicked(object sender, EventArgs e)
     {
         if (!TryReadScore(WrittenEntry.Text, "کتبی", out int written) ||
             !TryReadScore(PracticalEntry.Text, "عملی", out int practical))
@@ -34,7 +34,7 @@ public partial class MainPage : ContentPage
         // Match the original program: clear the two input fields after calculation.
         WrittenEntry.Text = string.Empty;
         PracticalEntry.Text = string.Empty;
-        await WrittenEntry.FocusAsync();
+       
     }
 
     private bool TryReadScore(string? input, string label, out int score)
