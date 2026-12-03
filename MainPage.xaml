@@ -1,0 +1,60 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="KardaneshAndroid.MainPage"
+             Title="محاسبه نمره دروس تخصصی کاردانش"
+             FlowDirection="RightToLeft"
+             BackgroundColor="#F4F4F4">
+    <ScrollView>
+        <VerticalStackLayout Padding="24,34" Spacing="22" VerticalOptions="Center">
+            <Label Text="نمرات را از ۱۰۰ نمره وارد نمایید:"
+                   FontSize="20" TextColor="#222222"
+                   HorizontalTextAlignment="End" />
+
+            <Grid ColumnDefinitions="*,Auto" ColumnSpacing="16" VerticalOptions="Center">
+                <Entry x:Name="WrittenEntry" Grid.Column="0"
+                       Placeholder="نمره کتبی" Keyboard="Numeric"
+                       FontSize="20" BackgroundColor="White"
+                       TextColor="#111111" ClearButtonVisibility="WhileEditing"
+                       HorizontalTextAlignment="Center" />
+                <Label Grid.Column="1" Text="نمره کتبی:"
+                       FontSize="18" VerticalTextAlignment="Center"
+                       TextColor="#222222" />
+            </Grid>
+
+            <Grid ColumnDefinitions="*,Auto" ColumnSpacing="16" VerticalOptions="Center">
+                <Entry x:Name="PracticalEntry" Grid.Column="0"
+                       Placeholder="نمره عملی" Keyboard="Numeric"
+                       FontSize="20" BackgroundColor="White"
+                       TextColor="#111111" ClearButtonVisibility="WhileEditing"
+                       HorizontalTextAlignment="Center" />
+                <Label Grid.Column="1" Text="نمره عملی:"
+                       FontSize="18" VerticalTextAlignment="Center"
+                       TextColor="#222222" />
+            </Grid>
+
+            <Grid ColumnDefinitions="*,Auto" ColumnSpacing="16" Margin="0,12,0,0">
+                <Entry x:Name="ResultEntry" Grid.Column="0"
+                       IsReadOnly="True" FontSize="22"
+                       BackgroundColor="White" TextColor="#111111"
+                       HorizontalTextAlignment="Center" />
+                <Button Grid.Column="1" Text="محاسبه"
+                        Clicked="OnCalculateClicked"
+                        FontSize="18" Padding="24,10"
+                        BackgroundColor="#E5E5E5"
+                        TextColor="#222222" BorderColor="#AAAAAA"
+                        BorderWidth="1" />
+            </Grid>
+
+            <Label x:Name="StatusLabel" Text=""
+                   FontSize="19" FontAttributes="Bold"
+                   HorizontalTextAlignment="Center"
+                   HorizontalOptions="Fill" TextColor="#222222" />
+
+            <Label Text="Producer : Aliakbar Ahmadi"
+                   FontSize="13" TextColor="Blue"
+                   HorizontalTextAlignment="Center"
+                   Margin="0,28,0,0" />
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>
