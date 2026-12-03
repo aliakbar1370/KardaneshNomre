@@ -2,17 +2,23 @@
 <vector xmlns:android="http://schemas.android.com/apk/res/android"
     android:width="108dp" android:height="108dp"
     android:viewportWidth="108" android:viewportHeight="108">
-    <!-- Grade sheet -->
-    <path android:fillColor="#FFFFFF" android:pathData="M27,34 Q27,29 32,29 H76 Q81,29 81,34 V83 Q81,88 76,88 H32 Q27,88 27,83 Z"/>
-    <path android:fillColor="#2369A5" android:pathData="M36,48h36v4H36zM36,57h22v4H36zM36,76h34v3H36z"/>
-    <path android:fillColor="#E53935" android:pathData="M48,65l5,5 12,-14 4,3 -16,18 -9,-9z"/>
-    <!-- Graduation cap -->
-    <path android:fillColor="#101B35" android:pathData="M17,29 L53,12 L91,29 L54,46 Z"/>
-    <path android:fillColor="#172B50" android:pathData="M29,34 L29,43 Q53,57 78,43 L78,34 L54,45 Z"/>
-    <path android:fillColor="#FFC52E" android:pathData="M89,29h3v22h-3z"/>
-    <path android:fillColor="#FFC52E" android:pathData="M85,49h11l-2,10h-7z"/>
-    <!-- Books -->
-    <path android:fillColor="#16A36A" android:pathData="M14,75h17v8H14z"/>
-    <path android:fillColor="#E53935" android:pathData="M12,85h21v7H12z"/>
-    <path android:fillColor="#FFC52E" android:pathData="M14,75h3v8h-3zM12,85h3v7h-3z"/>
+    <group
+        android:pivotX="54"
+        android:pivotY="54"
+        android:scaleX="0.76"
+        android:scaleY="0.76">
+        <!-- Grade sheet -->
+        <path android:fillColor="#FFFFFF" android:pathData="M27,34 Q27,29 32,29 H76 Q81,29 81,34 V83 Q81,88 76,88 H32 Q27,88 27,83 Z"/>
+        <path android:fillColor="#2369A5" android:pathData="M36,48h36v4H36zM36,57h22v4H36zM36,76h34v3H36z"/>
+        <path android:fillColor="#E53935" android:pathData="M48,65l5,5 12,-14 4,3 -16,18 -9,-9z"/>
+        <!-- Graduation cap -->
+        <path android:fillColor="#101B35" android:pathData="M17,29 L53,12 L91,29 L54,46 Z"/>
+        <path android:fillColor="#172B50" android:pathData="M29,34 L29,43 Q53,57 78,43 L78,34 L54,45 Z"/>
+        <path android:fillColor="#FFC52E" android:pathData="M89,29h3v22h-3z"/>
+        <path android:fillColor="#FFC52E" android:pathData="M85,49h11l-2,10h-7z"/>
+        <!-- Books -->
+        <path android:fillColor="#16A36A" android:pathData="M14,75h17v8H14z"/>
+        <path android:fillColor="#E53935" android:pathData="M12,85h21v7H12z"/>
+        <path android:fillColor="#FFC52E" android:pathData="M14,75h3v8h-3zM12,85h3v7h-3z"/>
+    </group>
 </vector>
