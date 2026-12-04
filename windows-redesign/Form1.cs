@@ -134,7 +134,7 @@ namespace m
             resultCard.Controls.Add(txtResult);
 
             lblResult.Font = new Font("Tahoma", 12F, FontStyle.Bold);
-            lblResult.TextAlign = HorizontalAlignment.Center;
+            lblResult.TextAlign = ContentAlignment.MiddleCenter;
             lblResult.ForeColor = Color.FromArgb(110, 80, 20);
             lblResult.SetBounds(10, 61, 310, 24);
             resultCard.Controls.Add(lblResult);
