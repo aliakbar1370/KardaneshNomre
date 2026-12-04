@@ -30,9 +30,9 @@ namespace m
             Controls.Clear();
 
             Text = "محاسبه نمرات هنرستان";
-            ClientSize = new Size(560, 690);
-            MinimumSize = new Size(576, 729);
-            MaximumSize = new Size(576, 729);
+            ClientSize = new Size(520, 660);
+            MinimumSize = new Size(536, 699);
+            MaximumSize = new Size(536, 699);
             StartPosition = FormStartPosition.CenterScreen;
             FormBorderStyle = FormBorderStyle.FixedSingle;
             MaximizeBox = false;
@@ -43,7 +43,7 @@ namespace m
             KeyPreview = true;
 
             emblemPanel = new Panel();
-            emblemPanel.Location = new Point(220, 22);
+            emblemPanel.Location = new Point(200, 22);
             emblemPanel.Size = new Size(120, 112);
             emblemPanel.BackColor = Color.Transparent;
             emblemPanel.Paint += DrawEmblem;
@@ -51,18 +51,18 @@ namespace m
 
             lblHeader = MakeLabel("محاسبه نمرات", 24F, FontStyle.Bold, Color.FromArgb(25, 76, 142));
             lblHeader.TextAlign = ContentAlignment.MiddleCenter;
-            lblHeader.SetBounds(55, 136, 450, 48);
+            lblHeader.SetBounds(35, 136, 450, 48);
             Controls.Add(lblHeader);
 
             lblSubtitle = MakeLabel("سامانه محاسبه نمرات دروس کاردانش", 10F, FontStyle.Regular, Color.FromArgb(75, 105, 140));
             lblSubtitle.TextAlign = ContentAlignment.MiddleCenter;
-            lblSubtitle.SetBounds(55, 180, 450, 28);
+            lblSubtitle.SetBounds(35, 180, 450, 28);
             Controls.Add(lblSubtitle);
 
             inputCard = new RoundedPanel();
             inputCard.BackColor = Color.White;
             inputCard.CornerRadius = 22;
-            inputCard.SetBounds(55, 226, 450, 236);
+            inputCard.SetBounds(35, 226, 450, 236);
             Controls.Add(inputCard);
 
             lblCardTitle = MakeLabel("ورود نمرات", 15F, FontStyle.Bold, Color.FromArgb(35, 75, 125));
@@ -117,7 +117,7 @@ namespace m
             resultCard = new RoundedPanel();
             resultCard.BackColor = Color.FromArgb(255, 248, 225);
             resultCard.CornerRadius = 20;
-            resultCard.SetBounds(55, 486, 450, 112);
+            resultCard.SetBounds(35, 486, 450, 112);
             Controls.Add(resultCard);
 
             lblResultTitle = MakeLabel("نتیجه محاسبه", 11F, FontStyle.Bold, Color.FromArgb(130, 94, 20));
@@ -143,7 +143,7 @@ namespace m
 
             label3 = MakeLabel("طراحی و توسعه: علی‌اکبر احمدی", 9F, FontStyle.Regular, Color.FromArgb(95, 120, 150));
             label3.TextAlign = ContentAlignment.MiddleCenter;
-            label3.SetBounds(55, 624, 450, 24);
+            label3.SetBounds(35, 624, 450, 24);
             Controls.Add(label3);
 
             AcceptButton = btnProcess;
