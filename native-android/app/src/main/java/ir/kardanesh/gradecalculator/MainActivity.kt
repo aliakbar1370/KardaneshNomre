@@ -14,6 +14,7 @@ import android.text.InputType
 import android.widget.Button
 import android.widget.EditText
 import android.widget.LinearLayout
+import android.widget.ImageView
 import android.widget.ScrollView
 import android.widget.TextView
 import java.util.Locale
@@ -53,13 +54,20 @@ class MainActivity : Activity() {
             setPadding(dp(20), dp(4), dp(20), dp(18))
             layoutDirection = View.LAYOUT_DIRECTION_RTL
         }
+        content.addView(ImageView(this).apply {
+            setImageResource(R.drawable.ic_header_emblem)
+            scaleType = ImageView.ScaleType.FIT_CENTER
+            contentDescription = "کلاه فارغ‌التحصیلی، جام و شاخه‌های گندم"
+        }, LinearLayout.LayoutParams(dp(190), dp(122)).apply {
+            gravity = Gravity.CENTER_HORIZONTAL
+            bottomMargin = dp(4)
+        })
         content.addView(TextView(this).apply {
-            text = "🎓\\nمحاسبه نمرات"
+            text = "محاسبه نمرات"
             textSize = 30f
-            setTextColor(Color.WHITE)
+            setTextColor(Color.rgb(13, 50, 110))
             typeface = Typeface.DEFAULT_BOLD
             gravity = Gravity.CENTER
-            setShadowLayer(dp(3).toFloat(), 0f, dp(2).toFloat(), Color.rgb(30, 75, 140))
         }, centeredParams(bottom = 1))
         content.addView(TextView(this).apply {
             text = "محاسبه نمره نهایی با دقت و سرعت بالا"
