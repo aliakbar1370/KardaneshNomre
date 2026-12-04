@@ -188,7 +188,7 @@ class MainActivity : Activity() {
         resultText.text = if (passed) {
             "🏆  نمره نهایی: ${String.format(Locale.US, "%.2f", finalGrade)}\nوضعیت: قبول"
         } else {
-            "کد مردودی: ۹۲"
+            "مردود: کد ۹۲"
         }
         resultText.setTextColor(if (passed) Color.rgb(30, 125, 75) else Color.rgb(180, 55, 45))
         writtenInput.text.clear()
