@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="220dp" android:height="140dp"
+    android:viewportWidth="220" android:viewportHeight="140">
+    <!-- Wheat stems -->
+    <path android:pathData="M42,119 Q25,75 49,31 M178,119 Q195,75 171,31"
+        android:strokeColor="#C58A16" android:strokeWidth="3" android:strokeLineCap="round" android:fillColor="#00000000"/>
+    <!-- Left wheat grains -->
+    <path android:pathData="M44,98 Q22,92 27,80 Q43,80 44,98 M39,83 Q17,75 23,64 Q39,65 39,83 M39,67 Q23,55 31,46 Q45,52 39,67 M45,51 Q36,35 47,29 Q57,40 45,51 M51,39 Q47,24 58,21 Q66,33 51,39"
+        android:fillColor="#F4C34E" android:strokeColor="#B77A10" android:strokeWidth="1.2"/>
+    <!-- Right wheat grains -->
+    <path android:pathData="M176,98 Q198,92 193,80 Q177,80 176,98 M181,83 Q203,75 197,64 Q181,65 181,83 M181,67 Q197,55 189,46 Q175,52 181,67 M175,51 Q184,35 173,29 Q163,40 175,51 M169,39 Q173,24 162,21 Q154,33 169,39"
+        android:fillColor="#F4C34E" android:strokeColor="#B77A10" android:strokeWidth="1.2"/>
+    <!-- Diploma -->
+    <path android:pathData="M77,95 Q110,87 143,95 L139,112 Q110,105 81,112 Z"
+        android:fillColor="#FFFDF5" android:strokeColor="#C28A27" android:strokeWidth="2"/>
+    <path android:pathData="M101,91 Q110,101 119,91 L117,113 Q110,122 103,113 Z"
+        android:fillColor="#C88722"/>
+    <!-- Trophy cup -->
+    <path android:pathData="M86,56 L134,56 L129,83 Q124,98 110,98 Q96,98 91,83 Z"
+        android:fillColor="#F7C443" android:strokeColor="#B8780D" android:strokeWidth="2"/>
+    <path android:pathData="M86,62 Q65,54 69,73 Q72,87 93,84 M134,62 Q155,54 151,73 Q148,87 127,84"
+        android:strokeColor="#D99B1C" android:strokeWidth="7" android:strokeLineCap="round" android:fillColor="#00000000"/>
+    <path android:pathData="M106,98 L114,98 L118,115 L102,115 Z" android:fillColor="#D99B1C"/>
+    <path android:pathData="M94,115 L126,115 L132,123 L88,123 Z" android:fillColor="#A96812"/>
+    <path android:pathData="M105,68 L110,62 L115,68 L113,77 L110,82 L107,77 Z" android:fillColor="#FFF0A6"/>
+    <!-- Graduation cap -->
+    <path android:pathData="M56,34 L110,10 L164,34 L110,57 Z" android:fillColor="#102D55" android:strokeColor="#071A35" android:strokeWidth="2"/>
+    <path android:pathData="M75,40 L110,56 L145,40 L145,48 Q110,70 75,48 Z" android:fillColor="#173D70"/>
+    <path android:pathData="M162,34 L162,61" android:strokeColor="#D99B1C" android:strokeWidth="3" android:strokeLineCap="round"/>
+    <path android:pathData="M157,61 Q162,67 167,61 L165,70 L159,70 Z" android:fillColor="#E7B83D"/>
+    <path android:pathData="M110,18 L110,52" android:strokeColor="#2C5D91" android:strokeWidth="1.5"/>
+</vector>
