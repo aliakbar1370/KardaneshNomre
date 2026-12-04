@@ -29,6 +29,11 @@ namespace m
             SuspendLayout();
             Controls.Clear();
 
+            SetStyle(ControlStyles.UserPaint | ControlStyles.AllPaintingInWmPaint |
+                ControlStyles.OptimizedDoubleBuffer | ControlStyles.ResizeRedraw, true);
+            UpdateStyles();
+            DoubleBuffered = true;
+
             Text = "محاسبه نمرات هنرستان";
             ClientSize = new Size(300, 400);
             StartPosition = FormStartPosition.CenterScreen;
@@ -164,6 +169,11 @@ namespace m
         protected override void OnPaintBackground(PaintEventArgs e)
         {
             Rectangle bounds = ClientRectangle;
+
+            // همیشه ابتدا کل پس‌زمینه را با رنگ پایه پاک کن تا بعد از Restore
+            // هیچ بخش رنگ‌نشده‌ای به صورت مشکی باقی نماند.
+            e.Graphics.Clear(Color.FromArgb(224, 240, 255));
+
             if (bounds.Width < 2 || bounds.Height < 2)
                 return;
 
