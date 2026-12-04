@@ -30,7 +30,7 @@ namespace m
             Controls.Clear();
 
             Text = "محاسبه نمرات هنرستان";
-            ClientSize = new Size(350, 474);
+            ClientSize = new Size(350, 400);
             StartPosition = FormStartPosition.CenterScreen;
             FormBorderStyle = FormBorderStyle.FixedSingle;
             MaximizeBox = false;
@@ -41,7 +41,7 @@ namespace m
             KeyPreview = true;
 
             emblemPanel = new Panel();
-            emblemPanel.Location = new Point(136, 4);
+            emblemPanel.Location = new Point(65, 4);
             emblemPanel.Size = new Size(78, 72);
             emblemPanel.BackColor = Color.Transparent;
             emblemPanel.Paint += DrawEmblem;
