@@ -176,6 +176,7 @@ namespace m
         private void DrawEmblem(object sender, PaintEventArgs e)
         {
             Graphics g = e.Graphics;
+            g.ScaleTransform(0.65f, 0.65f);
             g.SmoothingMode = SmoothingMode.AntiAlias;
             using (SolidBrush blue = new SolidBrush(Color.FromArgb(38, 111, 190)))
             using (SolidBrush gold = new SolidBrush(Color.FromArgb(224, 170, 54)))
