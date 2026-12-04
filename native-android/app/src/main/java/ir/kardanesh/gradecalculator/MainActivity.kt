@@ -50,7 +50,7 @@ class MainActivity : Activity() {
         val content = LinearLayout(this).apply {
             orientation = LinearLayout.VERTICAL
             gravity = Gravity.TOP or Gravity.CENTER_HORIZONTAL
-            setPadding(dp(20), dp(14), dp(20), dp(18))
+            setPadding(dp(20), dp(4), dp(20), dp(18))
             layoutDirection = View.LAYOUT_DIRECTION_RTL
         }
         content.addView(TextView(this).apply {
@@ -60,18 +60,18 @@ class MainActivity : Activity() {
             typeface = Typeface.DEFAULT_BOLD
             gravity = Gravity.CENTER
             setShadowLayer(dp(3).toFloat(), 0f, dp(2).toFloat(), Color.rgb(30, 75, 140))
-        }, centeredParams(bottom = 4))
+        }, centeredParams(bottom = 1))
         content.addView(TextView(this).apply {
             text = "ساده، سریع و دقیق"
             textSize = 15f
             setTextColor(Color.rgb(235, 246, 255))
             gravity = Gravity.CENTER
-        }, centeredParams(bottom = 18))
+        }, centeredParams(bottom = 8))
 
         val fieldsCard = LinearLayout(this).apply {
             orientation = LinearLayout.VERTICAL
             gravity = Gravity.CENTER
-            setPadding(dp(14), dp(14), dp(14), dp(14))
+            setPadding(dp(14), dp(10), dp(14), dp(10))
             background = rounded(Color.argb(238, 255, 255, 255), Color.rgb(190, 220, 255), 24, 2)
             elevation = dp(7).toFloat()
         }
