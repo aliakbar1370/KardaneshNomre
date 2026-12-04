@@ -30,13 +30,13 @@ namespace m
             Controls.Clear();
 
             Text = "محاسبه نمرات هنرستان";
-            ClientSize = new Size(450, 648);
+            ClientSize = new Size(450, 624);
             StartPosition = FormStartPosition.CenterScreen;
             FormBorderStyle = FormBorderStyle.FixedSingle;
             MaximizeBox = false;
             BackColor = Color.FromArgb(224, 240, 255);
             RightToLeft = RightToLeft.Yes;
-            RightToLeftLayout = true;
+            RightToLeftLayout = false;
             Font = new Font("Tahoma", 10F);
             KeyPreview = true;
 
@@ -60,17 +60,17 @@ namespace m
             inputCard = new RoundedPanel();
             inputCard.BackColor = Color.White;
             inputCard.CornerRadius = 22;
-            inputCard.SetBounds(0, 226, 450, 236);
+            inputCard.SetBounds(20, 226, 410, 236);
             Controls.Add(inputCard);
 
             lblCardTitle = MakeLabel("ورود نمرات", 15F, FontStyle.Bold, Color.FromArgb(35, 75, 125));
             lblCardTitle.TextAlign = ContentAlignment.MiddleCenter;
-            lblCardTitle.SetBounds(25, 16, 400, 34);
+            lblCardTitle.SetBounds(5, 16, 400, 34);
             inputCard.Controls.Add(lblCardTitle);
 
             lblKatbiTitle = MakeLabel("نمره کتبی", 11F, FontStyle.Bold, Color.FromArgb(55, 75, 100));
             lblKatbiTitle.TextAlign = ContentAlignment.MiddleRight;
-            lblKatbiTitle.SetBounds(250, 72, 150, 30);
+            lblKatbiTitle.SetBounds(225, 72, 150, 30);
             inputCard.Controls.Add(lblKatbiTitle);
 
             txtkatbi.Font = new Font("Tahoma", 13F, FontStyle.Regular);
@@ -78,7 +78,7 @@ namespace m
             txtkatbi.BorderStyle = BorderStyle.FixedSingle;
             txtkatbi.BackColor = Color.FromArgb(247, 250, 255);
             txtkatbi.ForeColor = Color.FromArgb(30, 55, 85);
-            txtkatbi.SetBounds(55, 70, 170, 34);
+            txtkatbi.SetBounds(30, 70, 170, 34);
             txtkatbi.MaxLength = 3;
             txtkatbi.Leave -= txtkatbi_Leave;
             txtkatbi.KeyPress += NumericTextBox_KeyPress;
@@ -86,7 +86,7 @@ namespace m
 
             lblAmaliTitle = MakeLabel("نمره عملی", 11F, FontStyle.Bold, Color.FromArgb(55, 75, 100));
             lblAmaliTitle.TextAlign = ContentAlignment.MiddleRight;
-            lblAmaliTitle.SetBounds(250, 128, 150, 30);
+            lblAmaliTitle.SetBounds(225, 128, 150, 30);
             inputCard.Controls.Add(lblAmaliTitle);
 
             txtAmali.Font = new Font("Tahoma", 13F, FontStyle.Regular);
@@ -94,7 +94,7 @@ namespace m
             txtAmali.BorderStyle = BorderStyle.FixedSingle;
             txtAmali.BackColor = Color.FromArgb(247, 250, 255);
             txtAmali.ForeColor = Color.FromArgb(30, 55, 85);
-            txtAmali.SetBounds(55, 126, 170, 34);
+            txtAmali.SetBounds(30, 126, 170, 34);
             txtAmali.MaxLength = 3;
             txtAmali.Leave -= txtAmali_Leave;
             txtAmali.KeyPress += NumericTextBox_KeyPress;
@@ -107,7 +107,7 @@ namespace m
             btnProcess.BackColor = Color.FromArgb(35, 112, 205);
             btnProcess.ForeColor = Color.White;
             btnProcess.Cursor = Cursors.Hand;
-            btnProcess.SetBounds(125, 178, 200, 42);
+            btnProcess.SetBounds(105, 178, 200, 42);
             btnProcess.Click -= btnProcess_Click;
             btnProcess.Click += btnProcess_Click;
             inputCard.Controls.Add(btnProcess);
@@ -115,12 +115,12 @@ namespace m
             resultCard = new RoundedPanel();
             resultCard.BackColor = Color.FromArgb(255, 248, 225);
             resultCard.CornerRadius = 20;
-            resultCard.SetBounds(0, 486, 450, 112);
+            resultCard.SetBounds(20, 486, 410, 112);
             Controls.Add(resultCard);
 
             lblResultTitle = MakeLabel("نتیجه محاسبه", 11F, FontStyle.Bold, Color.FromArgb(130, 94, 20));
             lblResultTitle.TextAlign = ContentAlignment.MiddleCenter;
-            lblResultTitle.SetBounds(20, 10, 410, 25);
+            lblResultTitle.SetBounds(10, 10, 390, 25);
             resultCard.Controls.Add(lblResultTitle);
 
             txtResult.Font = new Font("Tahoma", 18F, FontStyle.Bold);
@@ -128,7 +128,7 @@ namespace m
             txtResult.BorderStyle = BorderStyle.None;
             txtResult.BackColor = resultCard.BackColor;
             txtResult.ForeColor = Color.FromArgb(145, 102, 20);
-            txtResult.SetBounds(145, 42, 160, 38);
+            txtResult.SetBounds(125, 42, 160, 38);
             txtResult.ReadOnly = true;
             txtResult.TabStop = false;
             resultCard.Controls.Add(txtResult);
@@ -136,12 +136,12 @@ namespace m
             lblResult.Font = new Font("Tahoma", 12F, FontStyle.Bold);
             lblResult.TextAlign = ContentAlignment.MiddleCenter;
             lblResult.ForeColor = Color.FromArgb(110, 80, 20);
-            lblResult.SetBounds(20, 78, 410, 26);
+            lblResult.SetBounds(10, 78, 390, 26);
             resultCard.Controls.Add(lblResult);
 
             label3 = MakeLabel("طراحی و توسعه: علی‌اکبر احمدی", 9F, FontStyle.Regular, Color.FromArgb(95, 120, 150));
             label3.TextAlign = ContentAlignment.MiddleCenter;
-            label3.SetBounds(0, 624, 450, 24);
+            label3.SetBounds(20, 598, 410, 24);
             Controls.Add(label3);
 
             AcceptButton = btnProcess;
