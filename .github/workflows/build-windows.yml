@@ -1,0 +1,40 @@
+name: Build Windows app
+
+on:
+  push:
+    branches:
+      - windows-redesign
+    paths:
+      - 'windows-redesign/**'
+      - '.github/workflows/build-windows.yml'
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: windows-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup MSBuild
+        uses: microsoft/setup-msbuild@v2
+
+      - name: Build .NET Framework application
+        run: msbuild windows-redesign/m.csproj /m /p:Configuration=Release /p:Platform=AnyCPU
+
+      - name: Package application
+        shell: pwsh
+        run: |
+          New-Item -ItemType Directory -Force -Path package | Out-Null
+          Copy-Item windows-redesign/bin/Release/m.exe package/
+          if (Test-Path windows-redesign/bin/Release/m.exe.config) {
+            Copy-Item windows-redesign/bin/Release/m.exe.config package/
+          }
+          Compress-Archive -Path package/* -DestinationPath KardaneshNomre-Windows.zip -Force
+
+      - name: Upload Windows application
+        uses: actions/upload-artifact@v4
+        with:
+          name: KardaneshNomre-Windows
+          path: KardaneshNomre-Windows.zip
+          if-no-files-found: error
