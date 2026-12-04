@@ -51,38 +51,46 @@ class MainActivity : Activity() {
         val content = LinearLayout(this).apply {
             orientation = LinearLayout.VERTICAL
             gravity = Gravity.TOP or Gravity.CENTER_HORIZONTAL
-            setPadding(dp(20), dp(4), dp(20), dp(18))
+            setPadding(dp(20), dp(10), dp(20), dp(22))
             layoutDirection = View.LAYOUT_DIRECTION_RTL
         }
         content.addView(ImageView(this).apply {
             setImageResource(R.drawable.ic_header_emblem)
             scaleType = ImageView.ScaleType.FIT_CENTER
             contentDescription = "کلاه فارغ‌التحصیلی، جام و شاخه‌های گندم"
-        }, LinearLayout.LayoutParams(dp(190), dp(122)).apply {
+        }, LinearLayout.LayoutParams(dp(160), dp(104)).apply {
             gravity = Gravity.CENTER_HORIZONTAL
             bottomMargin = dp(4)
         })
         content.addView(TextView(this).apply {
             text = "محاسبه نمرات"
-            textSize = 30f
+            textSize = 28f
             setTextColor(Color.rgb(13, 50, 110))
             typeface = Typeface.DEFAULT_BOLD
             gravity = Gravity.CENTER
         }, centeredParams(bottom = 1))
         content.addView(TextView(this).apply {
-            text = "محاسبه نمره نهایی با دقت و سرعت بالا"
-            textSize = 15f
+            text = "سامانه محاسبه نمرات هنرستان"
+            textSize = 14f
             setTextColor(Color.rgb(20, 91, 178))
             gravity = Gravity.CENTER
-        }, centeredParams(bottom = 8))
+        }, centeredParams(bottom = 14))
 
         val fieldsCard = LinearLayout(this).apply {
             orientation = LinearLayout.VERTICAL
             gravity = Gravity.CENTER
-            setPadding(dp(14), dp(10), dp(14), dp(10))
-            background = rounded(Color.argb(238, 255, 255, 255), Color.rgb(190, 220, 255), 24, 2)
-            elevation = dp(7).toFloat()
+            setPadding(dp(16), dp(16), dp(16), dp(16))
+            background = rounded(Color.WHITE, Color.rgb(184, 216, 250), 26, 2)
+            elevation = dp(8).toFloat()
         }
+        fieldsCard.addView(TextView(this).apply {
+            text = "ورود نمرات"
+            textSize = 18f
+            setTextColor(navy)
+            typeface = Typeface.DEFAULT_BOLD
+            gravity = Gravity.CENTER
+            setPadding(0, 0, 0, dp(14))
+        }, LinearLayout.LayoutParams(LinearLayout.LayoutParams.MATCH_PARENT, LinearLayout.LayoutParams.WRAP_CONTENT))
         fieldsCard.addView(inputRow("نمره کتبی", "مثلاً ۷۵").also { writtenInput = it.second }.first,
             LinearLayout.LayoutParams(LinearLayout.LayoutParams.MATCH_PARENT, LinearLayout.LayoutParams.WRAP_CONTENT).apply { bottomMargin = dp(12) })
         fieldsCard.addView(inputRow("نمره عملی", "مثلاً ۸۵").also { practicalInput = it.second }.first,
@@ -90,7 +98,7 @@ class MainActivity : Activity() {
         content.addView(fieldsCard, centeredParams(bottom = 16))
 
         content.addView(Button(this).apply {
-            text = "محاسبه نمره     🧮"
+            text = "محاسبه نمره"
             textSize = 19f
             isAllCaps = false
             typeface = Typeface.DEFAULT_BOLD
@@ -108,18 +116,18 @@ class MainActivity : Activity() {
         })
 
         resultText = TextView(this).apply {
-            text = "🏆\\nنمره نهایی شما:\\n--"
+            text = "🏆  نمره نهایی شما:\n--"
             textSize = 19f
             setTextColor(navy)
             typeface = Typeface.DEFAULT_BOLD
             gravity = Gravity.CENTER
-            setPadding(dp(12), dp(18), dp(12), dp(18))
-            background = rounded(Color.rgb(255, 249, 228), Color.rgb(255, 194, 45), 24, 2)
+            setPadding(dp(14), dp(18), dp(14), dp(18))
+            background = rounded(Color.rgb(255, 252, 240), Color.rgb(244, 190, 65), 24, 2)
             elevation = dp(5).toFloat()
         }
         content.addView(resultText, centeredParams(bottom = 20))
         content.addView(TextView(this).apply {
-            text = "—   produce by aliakbar ahmadi   —"
+            text = "طراحی و توسعه: علی‌اکبر احمدی"
             textSize = 12f
             setTextColor(navy)
             gravity = Gravity.CENTER
