@@ -30,7 +30,7 @@ namespace m
             Controls.Clear();
 
             Text = "محاسبه نمرات هنرستان";
-            ClientSize = new Size(350, 474);
+            ClientSize = new Size(300, 400);
             StartPosition = FormStartPosition.CenterScreen;
             FormBorderStyle = FormBorderStyle.FixedSingle;
             MaximizeBox = false;
@@ -164,7 +164,7 @@ namespace m
         protected override void OnPaintBackground(PaintEventArgs e)
         {
             Rectangle bounds = ClientRectangle;
-            if (bounds.Width <= 0 || bounds.Height <= 0)
+            if (bounds.Width < 2 || bounds.Height < 2)
                 return;
 
             using (LinearGradientBrush brush = new LinearGradientBrush(
@@ -291,7 +291,7 @@ namespace m
             Resize += delegate
             {
                 Rectangle bounds = ClientRectangle;
-                if (bounds.Width <= 0 || bounds.Height <= 0)
+                if (bounds.Width < 2 || bounds.Height < 2)
                 {
                     Region = null;
                     return;
@@ -306,7 +306,7 @@ namespace m
         {
             base.OnPaint(e);
             Rectangle bounds = ClientRectangle;
-            if (bounds.Width <= 0 || bounds.Height <= 0)
+            if (bounds.Width < 2 || bounds.Height < 2)
                 return;
 
             e.Graphics.SmoothingMode = SmoothingMode.AntiAlias;
