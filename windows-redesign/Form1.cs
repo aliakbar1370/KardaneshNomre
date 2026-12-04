@@ -139,7 +139,7 @@ namespace m
             lblResult.SetBounds(10, 61, 310, 24);
             resultCard.Controls.Add(lblResult);
 
-            label3 = MakeLabel("طراحی و توسعه: علی‌اکبر احمدی", 9F, FontStyle.Regular, Color.FromArgb(95, 120, 150));
+            label3 = MakeLabel("طراح: علی‌اکبر احمدی", 9F, FontStyle.Regular, Color.FromArgb(95, 120, 150));
             label3.TextAlign = ContentAlignment.MiddleCenter;
             label3.SetBounds(10, 438, 330, 22);
             Controls.Add(label3);
