@@ -1,106 +1,316 @@
-﻿using System;
-using System.Collections.Generic;
-using System.ComponentModel;
-using System.Data;
+using System;
 using System.Drawing;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
+using System.Drawing.Drawing2D;
+using System.Globalization;
 using System.Windows.Forms;
 
 namespace m
 {
     public partial class frmCalc : Form
     {
+        private Label lblHeader;
+        private Label lblSubtitle;
+        private Label lblCardTitle;
+        private Label lblKatbiTitle;
+        private Label lblAmaliTitle;
+        private Label lblResultTitle;
+        private Panel emblemPanel;
+        private RoundedPanel inputCard;
+        private RoundedPanel resultCard;
+
         public frmCalc()
         {
             InitializeComponent();
+            BuildModernInterface();
+        }
+
+        private void BuildModernInterface()
+        {
+            SuspendLayout();
+            Controls.Clear();
+
+            Text = "محاسبه نمرات هنرستان";
+            ClientSize = new Size(560, 690);
+            MinimumSize = new Size(576, 729);
+            MaximumSize = new Size(576, 729);
+            StartPosition = FormStartPosition.CenterScreen;
+            FormBorderStyle = FormBorderStyle.FixedSingle;
+            MaximizeBox = false;
+            BackColor = Color.FromArgb(224, 240, 255);
+            RightToLeft = RightToLeft.Yes;
+            RightToLeftLayout = true;
+            Font = new Font("Tahoma", 10F);
+            KeyPreview = true;
+
+            emblemPanel = new Panel();
+            emblemPanel.Location = new Point(220, 22);
+            emblemPanel.Size = new Size(120, 112);
+            emblemPanel.BackColor = Color.Transparent;
+            emblemPanel.Paint += DrawEmblem;
+            Controls.Add(emblemPanel);
+
+            lblHeader = MakeLabel("محاسبه نمرات", 24F, FontStyle.Bold, Color.FromArgb(25, 76, 142));
+            lblHeader.TextAlign = ContentAlignment.MiddleCenter;
+            lblHeader.SetBounds(55, 136, 450, 48);
+            Controls.Add(lblHeader);
+
+            lblSubtitle = MakeLabel("سامانه محاسبه نمرات دروس کاردانش", 10F, FontStyle.Regular, Color.FromArgb(75, 105, 140));
+            lblSubtitle.TextAlign = ContentAlignment.MiddleCenter;
+            lblSubtitle.SetBounds(55, 180, 450, 28);
+            Controls.Add(lblSubtitle);
+
+            inputCard = new RoundedPanel();
+            inputCard.BackColor = Color.White;
+            inputCard.CornerRadius = 22;
+            inputCard.SetBounds(55, 226, 450, 236);
+            Controls.Add(inputCard);
+
+            lblCardTitle = MakeLabel("ورود نمرات", 15F, FontStyle.Bold, Color.FromArgb(35, 75, 125));
+            lblCardTitle.TextAlign = ContentAlignment.MiddleCenter;
+            lblCardTitle.SetBounds(25, 16, 400, 34);
+            inputCard.Controls.Add(lblCardTitle);
+
+            lblKatbiTitle = MakeLabel("نمره کتبی", 11F, FontStyle.Bold, Color.FromArgb(55, 75, 100));
+            lblKatbiTitle.TextAlign = ContentAlignment.MiddleRight;
+            lblKatbiTitle.SetBounds(250, 72, 150, 30);
+            inputCard.Controls.Add(lblKatbiTitle);
+
+            txtkatbi.Font = new Font("Tahoma", 13F, FontStyle.Regular);
+            txtkatbi.TextAlign = HorizontalAlignment.Center;
+            txtkatbi.BorderStyle = BorderStyle.FixedSingle;
+            txtkatbi.BackColor = Color.FromArgb(247, 250, 255);
+            txtkatbi.ForeColor = Color.FromArgb(30, 55, 85);
+            txtkatbi.SetBounds(55, 70, 170, 34);
+            txtkatbi.MaxLength = 3;
+            txtkatbi.Leave -= txtkatbi_Leave;
+            txtkatbi.KeyPress += NumericTextBox_KeyPress;
+            inputCard.Controls.Add(txtkatbi);
+
+            lblAmaliTitle = MakeLabel("نمره عملی", 11F, FontStyle.Bold, Color.FromArgb(55, 75, 100));
+            lblAmaliTitle.TextAlign = ContentAlignment.MiddleRight;
+            lblAmaliTitle.SetBounds(250, 128, 150, 30);
+            inputCard.Controls.Add(lblAmaliTitle);
+
+            txtAmali.Font = new Font("Tahoma", 13F, FontStyle.Regular);
+            txtAmali.TextAlign = HorizontalAlignment.Center;
+            txtAmali.BorderStyle = BorderStyle.FixedSingle;
+            txtAmali.BackColor = Color.FromArgb(247, 250, 255);
+            txtAmali.ForeColor = Color.FromArgb(30, 55, 85);
+            txtAmali.SetBounds(55, 126, 170, 34);
+            txtAmali.MaxLength = 3;
+            txtAmali.Leave -= txtAmali_Leave;
+            txtAmali.KeyPress += NumericTextBox_KeyPress;
+            inputCard.Controls.Add(txtAmali);
+
+            btnProcess.Text = "محاسبه نمره";
+            btnProcess.Font = new Font("Tahoma", 12F, FontStyle.Bold);
+            btnProcess.FlatStyle = FlatStyle.Flat;
+            btnProcess.FlatAppearance.BorderSize = 0;
+            btnProcess.BackColor = Color.FromArgb(35, 112, 205);
+            btnProcess.ForeColor = Color.White;
+            btnProcess.Cursor = Cursors.Hand;
+            btnProcess.SetBounds(125, 178, 200, 42);
+            btnProcess.Click -= btnProcess_Click;
+            btnProcess.Click += btnProcess_Click;
+            inputCard.Controls.Add(btnProcess);
+
+            resultCard = new RoundedPanel();
+            resultCard.BackColor = Color.FromArgb(255, 248, 225);
+            resultCard.CornerRadius = 20;
+            resultCard.SetBounds(55, 486, 450, 112);
+            Controls.Add(resultCard);
+
+            lblResultTitle = MakeLabel("نتیجه محاسبه", 11F, FontStyle.Bold, Color.FromArgb(130, 94, 20));
+            lblResultTitle.TextAlign = ContentAlignment.MiddleCenter;
+            lblResultTitle.SetBounds(20, 10, 410, 25);
+            resultCard.Controls.Add(lblResultTitle);
+
+            txtResult.Font = new Font("Tahoma", 18F, FontStyle.Bold);
+            txtResult.TextAlign = HorizontalAlignment.Center;
+            txtResult.BorderStyle = BorderStyle.None;
+            txtResult.BackColor = resultCard.BackColor;
+            txtResult.ForeColor = Color.FromArgb(145, 102, 20);
+            txtResult.SetBounds(145, 42, 160, 38);
+            txtResult.ReadOnly = true;
+            txtResult.TabStop = false;
+            resultCard.Controls.Add(txtResult);
+
+            lblResult.Font = new Font("Tahoma", 12F, FontStyle.Bold);
+            lblResult.TextAlign = ContentAlignment.MiddleCenter;
+            lblResult.ForeColor = Color.FromArgb(110, 80, 20);
+            lblResult.SetBounds(20, 78, 410, 26);
+            resultCard.Controls.Add(lblResult);
+
+            label3 = MakeLabel("طراحی و توسعه: علی‌اکبر احمدی", 9F, FontStyle.Regular, Color.FromArgb(95, 120, 150));
+            label3.TextAlign = ContentAlignment.MiddleCenter;
+            label3.SetBounds(55, 624, 450, 24);
+            Controls.Add(label3);
+
+            AcceptButton = btnProcess;
+            KeyPress += frmCalc_KeyPress;
+            ResumeLayout(false);
+        }
+
+        private Label MakeLabel(string text, float size, FontStyle style, Color color)
+        {
+            return new Label
+            {
+                Text = text,
+                Font = new Font("Tahoma", size, style),
+                ForeColor = color,
+                BackColor = Color.Transparent,
+                AutoSize = false
+            };
+        }
+
+        protected override void OnPaintBackground(PaintEventArgs e)
+        {
+            using (LinearGradientBrush brush = new LinearGradientBrush(
+                ClientRectangle,
+                Color.FromArgb(239, 247, 255),
+                Color.FromArgb(202, 225, 250),
+                LinearGradientMode.Vertical))
+            {
+                e.Graphics.FillRectangle(brush, ClientRectangle);
+            }
+        }
+
+        private void DrawEmblem(object sender, PaintEventArgs e)
+        {
+            Graphics g = e.Graphics;
+            g.SmoothingMode = SmoothingMode.AntiAlias;
+            using (SolidBrush blue = new SolidBrush(Color.FromArgb(38, 111, 190)))
+            using (SolidBrush gold = new SolidBrush(Color.FromArgb(224, 170, 54)))
+            using (Pen wheat = new Pen(Color.FromArgb(191, 145, 48), 3))
+            {
+                g.FillEllipse(new SolidBrush(Color.FromArgb(255, 255, 255)), 8, 4, 104, 104);
+                Point[] cap = { new Point(25, 38), new Point(60, 22), new Point(95, 38), new Point(60, 53) };
+                g.FillPolygon(blue, cap);
+                g.FillRectangle(blue, 43, 46, 34, 8);
+                g.DrawLine(new Pen(Color.FromArgb(38, 111, 190), 3), 91, 39, 91, 58);
+                g.FillEllipse(gold, 87, 56, 8, 8);
+                g.FillRectangle(gold, 43, 69, 34, 20);
+                g.DrawLine(wheat, 29, 88, 42, 57);
+                g.DrawLine(wheat, 29, 88, 19, 75);
+                g.DrawLine(wheat, 34, 76, 20, 68);
+                g.DrawLine(wheat, 38, 67, 27, 57);
+                g.DrawLine(wheat, 91, 88, 78, 57);
+                g.DrawLine(wheat, 91, 88, 101, 75);
+                g.DrawLine(wheat, 86, 76, 100, 68);
+                g.DrawLine(wheat, 82, 67, 93, 57);
+            }
+        }
+
+        private string NormalizeDigits(string value)
+        {
+            return value.Replace('۰', '0').Replace('۱', '1').Replace('۲', '2')
+                .Replace('۳', '3').Replace('۴', '4').Replace('۵', '5')
+                .Replace('۶', '6').Replace('۷', '7').Replace('۸', '8')
+                .Replace('۹', '9').Replace('٠', '0').Replace('١', '1')
+                .Replace('٢', '2').Replace('٣', '3').Replace('٤', '4')
+                .Replace('٥', '5').Replace('٦', '6').Replace('٧', '7')
+                .Replace('٨', '8').Replace('٩', '9');
+        }
+
+        private void NumericTextBox_KeyPress(object sender, KeyPressEventArgs e)
+        {
+            if (char.IsControl(e.KeyChar)) return;
+            if (!char.IsDigit(e.KeyChar) &&
+                "۰۱۲۳۴۵۶۷۸۹٠١٢٣٤٥٦٧٨٩".IndexOf(e.KeyChar) < 0)
+                e.Handled = true;
         }
 
         private void btnProcess_Click(object sender, EventArgs e)
         {
-            byte katbi = Convert.ToByte(txtkatbi.Text);
-            byte amali = Convert.ToByte(txtAmali.Text);
+            int katbi, amali;
+            string written = NormalizeDigits(txtkatbi.Text.Trim());
+            string practical = NormalizeDigits(txtAmali.Text.Trim());
+
+            if (!int.TryParse(written, out katbi) || katbi < 0 || katbi > 100)
+            {
+                ShowInputError("لطفاً نمره کتبی را از ۰ تا ۱۰۰ وارد کنید");
+                txtkatbi.Focus();
+                return;
+            }
+            if (!int.TryParse(practical, out amali) || amali < 0 || amali > 100)
+            {
+                ShowInputError("لطفاً نمره عملی را از ۰ تا ۱۰۰ وارد کنید");
+                txtAmali.Focus();
+                return;
+            }
+
             double result = (katbi * 0.25 + amali * 0.75) / 5;
             if (result >= 14 && katbi >= 50 && amali >= 70)
             {
-                txtResult.Text = result.ToString();
+                txtResult.Text = result.ToString("0.##", CultureInfo.InvariantCulture);
                 lblResult.Text = "قبول";
-                lblResult.ForeColor = Color.Green;
+                lblResult.ForeColor = Color.FromArgb(34, 130, 75);
             }
             else
             {
                 txtResult.Text = "92";
                 lblResult.Text = "مردود";
-                lblResult.ForeColor = Color.Red;
+                lblResult.ForeColor = Color.FromArgb(190, 55, 55);
             }
-            txtkatbi.Text = "";
-            txtAmali.Text = "";
+
+            txtkatbi.Clear();
+            txtAmali.Clear();
             txtkatbi.Focus();
+        }
+
+        private void ShowInputError(string message)
+        {
+            txtResult.Clear();
+            lblResult.Text = message;
+            lblResult.ForeColor = Color.FromArgb(190, 55, 55);
         }
 
         private void frmCalc_KeyPress(object sender, KeyPressEventArgs e)
         {
-            if(e.KeyChar ==Convert.ToChar(Keys.Enter))
-                SendKeys.Send("{tab}");
+            if (e.KeyChar == (char)Keys.Enter)
+            {
+                e.Handled = true;
+                SelectNextControl(ActiveControl, true, true, true, true);
+            }
         }
 
-        private void txtkatbi_Leave(object sender, EventArgs e)
+        private void txtkatbi_Leave(object sender, EventArgs e) { }
+        private void txtAmali_Leave(object sender, EventArgs e) { }
+    }
+
+    internal class RoundedPanel : Panel
+    {
+        public int CornerRadius { get; set; }
+
+        public RoundedPanel()
         {
-            if (txtkatbi.Text == "")
+            CornerRadius = 18;
+            Resize += delegate
             {
-                txtResult.Text = "";
-                lblResult.Text = "نمره کتبی را وارد نمایید";
-                lblResult.ForeColor = Color.Red;
-                txtkatbi.Focus();
-            }
-            else
-            {
-                int katbi = Convert.ToInt32(txtkatbi.Text);
-                if (katbi < 0 || katbi > 100)
-                {
-                    txtResult.Text = "";
-                    lblResult.Text = "نمره کتبی وارد شده اشتباه است";
-                    lblResult.ForeColor = Color.Red;
-                    txtkatbi.Text = "";
-                    txtkatbi.Focus();
-                }
-                else
-                {
-                    txtResult.Text = "";
-                    lblResult.Text = "";
-                }
-            }
+                using (GraphicsPath path = CreatePath(ClientRectangle, CornerRadius))
+                    Region = new Region(path);
+            };
         }
 
-        private void txtAmali_Leave(object sender, EventArgs e)
+        protected override void OnPaint(PaintEventArgs e)
         {
-            if (txtAmali.Text == "")
-            {
-                txtResult.Text = "";
-                lblResult.Text = "نمره عملی را وارد نمایید";
-                lblResult.ForeColor = Color.Red;
-                txtAmali.Focus();
-            }
-            else
-            {
-                int amali = Convert.ToInt32(txtAmali.Text);
-                if (amali < 0 || amali > 100)
-                {
-                    txtResult.Text = "";
-                    lblResult.Text = "نمره عملی وارد شده اشتباه است";
-                    lblResult.ForeColor = Color.Red;
-                    txtAmali.Text = "";
-                    txtAmali.Focus();
-                }
-                else
-                {
-                    txtResult.Text = "";
-                    lblResult.Text = "";
-                }
-            }
+            base.OnPaint(e);
+            e.Graphics.SmoothingMode = SmoothingMode.AntiAlias;
+            using (GraphicsPath path = CreatePath(ClientRectangle, CornerRadius))
+            using (SolidBrush brush = new SolidBrush(BackColor))
+                e.Graphics.FillPath(brush, path);
         }
 
-        
+        private static GraphicsPath CreatePath(Rectangle bounds, int radius)
+        {
+            int d = radius * 2;
+            GraphicsPath path = new GraphicsPath();
+            path.AddArc(bounds.X, bounds.Y, d, d, 180, 90);
+            path.AddArc(bounds.Right - d, bounds.Y, d, d, 270, 90);
+            path.AddArc(bounds.Right - d, bounds.Bottom - d, d, d, 0, 90);
+            path.AddArc(bounds.X, bounds.Bottom - d, d, d, 90, 90);
+            path.CloseFigure();
+            return path;
+        }
     }
 }
