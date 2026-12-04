@@ -1,0 +1,9 @@
+c:\users\user\documents\visual studio 2015\Projects\m\m\bin\Debug\m.exe.config
+c:\users\user\documents\visual studio 2015\Projects\m\m\bin\Debug\m.exe
+c:\users\user\documents\visual studio 2015\Projects\m\m\bin\Debug\m.pdb
+c:\users\user\documents\visual studio 2015\Projects\m\m\obj\Debug\m.Properties.Resources.resources
+c:\users\user\documents\visual studio 2015\Projects\m\m\obj\Debug\m.csproj.GenerateResource.Cache
+c:\users\user\documents\visual studio 2015\Projects\m\m\obj\Debug\m.exe
+c:\users\user\documents\visual studio 2015\Projects\m\m\obj\Debug\m.pdb
+c:\users\user\documents\visual studio 2015\Projects\m\m\obj\Debug\m.frmCalc.resources
+C:\Users\User\Documents\Visual Studio 2015\Projects\m\m\obj\Debug\m.csprojResolveAssemblyReference.cache
