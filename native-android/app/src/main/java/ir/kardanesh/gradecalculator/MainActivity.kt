@@ -127,7 +127,7 @@ class MainActivity : Activity() {
         }
         content.addView(resultText, centeredParams(bottom = 20))
         content.addView(TextView(this).apply {
-            text = "طراحی و توسعه: علی‌اکبر احمدی"
+            text = "طراح : علی‌اکبر احمدی"
             textSize = 12f
             setTextColor(navy)
             gravity = Gravity.CENTER
