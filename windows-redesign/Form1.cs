@@ -30,7 +30,7 @@ namespace m
             Controls.Clear();
 
             Text = "محاسبه نمرات هنرستان";
-            ClientSize = new Size(300, 400);
+            ClientSize = new Size(350, 474);
             StartPosition = FormStartPosition.CenterScreen;
             FormBorderStyle = FormBorderStyle.FixedSingle;
             MaximizeBox = false;
@@ -163,13 +163,17 @@ namespace m
 
         protected override void OnPaintBackground(PaintEventArgs e)
         {
+            Rectangle bounds = ClientRectangle;
+            if (bounds.Width <= 0 || bounds.Height <= 0)
+                return;
+
             using (LinearGradientBrush brush = new LinearGradientBrush(
-                ClientRectangle,
+                bounds,
                 Color.FromArgb(239, 247, 255),
                 Color.FromArgb(202, 225, 250),
                 LinearGradientMode.Vertical))
             {
-                e.Graphics.FillRectangle(brush, ClientRectangle);
+                e.Graphics.FillRectangle(brush, bounds);
             }
         }
 
@@ -286,7 +290,14 @@ namespace m
             CornerRadius = 18;
             Resize += delegate
             {
-                using (GraphicsPath path = CreatePath(ClientRectangle, CornerRadius))
+                Rectangle bounds = ClientRectangle;
+                if (bounds.Width <= 0 || bounds.Height <= 0)
+                {
+                    Region = null;
+                    return;
+                }
+
+                using (GraphicsPath path = CreatePath(bounds, CornerRadius))
                     Region = new Region(path);
             };
         }
@@ -294,15 +305,20 @@ namespace m
         protected override void OnPaint(PaintEventArgs e)
         {
             base.OnPaint(e);
+            Rectangle bounds = ClientRectangle;
+            if (bounds.Width <= 0 || bounds.Height <= 0)
+                return;
+
             e.Graphics.SmoothingMode = SmoothingMode.AntiAlias;
-            using (GraphicsPath path = CreatePath(ClientRectangle, CornerRadius))
+            using (GraphicsPath path = CreatePath(bounds, CornerRadius))
             using (SolidBrush brush = new SolidBrush(BackColor))
                 e.Graphics.FillPath(brush, path);
         }
 
         private static GraphicsPath CreatePath(Rectangle bounds, int radius)
         {
-            int d = radius * 2;
+            int safeRadius = Math.Max(1, Math.Min(radius, Math.Min(bounds.Width, bounds.Height) / 2));
+            int d = safeRadius * 2;
             GraphicsPath path = new GraphicsPath();
             path.AddArc(bounds.X, bounds.Y, d, d, 180, 90);
             path.AddArc(bounds.Right - d, bounds.Y, d, d, 270, 90);
