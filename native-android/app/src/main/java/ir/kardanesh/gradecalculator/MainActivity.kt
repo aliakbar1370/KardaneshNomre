@@ -39,7 +39,7 @@ class MainActivity : Activity() {
     private fun createScreen(): View {
         val page = ScrollView(this).apply {
             setBackground(GradientDrawable(GradientDrawable.Orientation.TOP_BOTTOM,
-                intArrayOf(Color.rgb(38, 133, 239), Color.rgb(224, 241, 255), Color.rgb(190, 222, 255))).apply {
+                intArrayOf(Color.rgb(211, 232, 255), Color.rgb(250, 253, 255), Color.rgb(211, 232, 255))).apply {
                 cornerRadius = 0f
             })
             isFillViewport = true
@@ -54,17 +54,17 @@ class MainActivity : Activity() {
             layoutDirection = View.LAYOUT_DIRECTION_RTL
         }
         content.addView(TextView(this).apply {
-            text = "🎓  محاسبه نمرات"
-            textSize = 27f
+            text = "🎓\\nمحاسبه نمرات"
+            textSize = 30f
             setTextColor(Color.WHITE)
             typeface = Typeface.DEFAULT_BOLD
             gravity = Gravity.CENTER
             setShadowLayer(dp(3).toFloat(), 0f, dp(2).toFloat(), Color.rgb(30, 75, 140))
         }, centeredParams(bottom = 1))
         content.addView(TextView(this).apply {
-            text = "ساده، سریع و دقیق"
+            text = "محاسبه نمره نهایی با دقت و سرعت بالا"
             textSize = 15f
-            setTextColor(Color.rgb(235, 246, 255))
+            setTextColor(Color.rgb(20, 91, 178))
             gravity = Gravity.CENTER
         }, centeredParams(bottom = 8))
 
@@ -100,7 +100,7 @@ class MainActivity : Activity() {
         })
 
         resultText = TextView(this).apply {
-            text = "🏆   نتیجه: --"
+            text = "🏆\\nنمره نهایی شما:\\n--"
             textSize = 19f
             setTextColor(navy)
             typeface = Typeface.DEFAULT_BOLD
@@ -111,7 +111,7 @@ class MainActivity : Activity() {
         }
         content.addView(resultText, centeredParams(bottom = 20))
         content.addView(TextView(this).apply {
-            text = "produce by aliakbar ahmadi"
+            text = "—   produce by aliakbar ahmadi   —"
             textSize = 12f
             setTextColor(navy)
             gravity = Gravity.CENTER
